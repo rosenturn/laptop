@@ -42,7 +42,7 @@ dnf5 -y install rpm-build rpmrebuild
 
 # dnf -y install kmodtoolakmod
 
-rpm-ostree kargs --append='nvidia.NVreg_DynamicPowerManagement=0x02'
+#rpm-ostree kargs --append='nvidia.NVreg_DynamicPowerManagement=0x02'
 
 #### Example for enabling a System Unit File
 
