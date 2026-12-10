@@ -14,7 +14,7 @@ set -ouex pipefail
 dnf5 -y remove firefox # instead install flathub version
 
 dnf5 -y group install --with-optional virtualization
-dnf5 -y install xcb-util-cursor # fix amnezia vpn work
+#dnf5 -y install xcb-util-cursor # fix amnezia vpn work
 dnf5 -y install android-tools
 dnf5 -y install rpm-build rpmrebuild
 dnf5 -y install wireshark
@@ -38,37 +38,37 @@ dnf5 -y copr disable deltacopy/darkly
 
 # dnf5 -y install noctalia
 
-dnf -y install steam gamescope
+#dnf -y install steam gamescope
 
 # dnf -y install kmodtoolakmod
 
 #rpm-ostree kargs --append='nvidia.NVreg_DynamicPowerManagement=0x02'
 
 # Ставим зависимости для сборки (если gcc уже есть в образе, dnf просто пропустит его)
-dnf5 install -y gcc git
+#dnf5 install -y gcc git
 
 # Клонируем и собираем tscsync
-TMP_DIR=$(mktemp -d)
-git clone --depth 1 https://github.com/D3MY-1/tscsync.git "$TMP_DIR/tscsync"
-cd "$TMP_DIR/tscsync"
+# TMP_DIR=$(mktemp -d)
+# git clone --depth 1 https://github.com/D3MY-1/tscsync.git "$TMP_DIR/tscsync"
+# cd "$TMP_DIR/tscsync"
 
-gcc -O2 -pthread -o /usr/bin/tscsync tscsync.c
-chmod 0755 /usr/bin/tscsync
+# gcc -O2 -pthread -o /usr/bin/tscsync tscsync.c
+# chmod 0755 /usr/bin/tscsync
 
 # Устанавливаем systemd-юнит и гарантируем правильный путь к бинарнику
-sed -E 's|/usr/local/s?bin/tscsync|/usr/bin/tscsync|g' tscsync.service \
-  > /usr/lib/systemd/system/tscsync.service
+# sed -E 's|/usr/local/s?bin/tscsync|/usr/bin/tscsync|g' tscsync.service \
+#   > /usr/lib/systemd/system/tscsync.service
 
 # Автозагрузка модуля msr для доступа к /dev/cpu/*/msr
-install -Dm644 msr.conf /usr/lib/modules-load.d/msr.conf
+# install -Dm644 msr.conf /usr/lib/modules-load.d/msr.conf
 
 # Включаем сервис в образе
-systemctl enable tscsync.service
+# systemctl enable tscsync.service
 
 # Чистим за собой
-cd /
-rm -rf "$TMP_DIR"
-dnf5 remove -y gcc
+# cd /
+# rm -rf "$TMP_DIR"
+# dnf5 remove -y gcc
 
 
 #### Example for enabling a System Unit File
